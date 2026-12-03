@@ -371,7 +371,7 @@ export const ApplicationForm: React.FC<FormProps> = ({
           />
           <span className="text-[13px] text-gray-600 leading-normal">
             By checking this box, I consent to receive non-marketing text
-            messages from <strong>Vibe Connect Virtual Services</strong> about
+            messages from <strong>Vibe Connect Virtual Services LLC</strong> about
             Job Hiring and Newsletter. Message frequency varies. Message & data
             rates may apply. Text HELP for assistance, Reply STOP to opt out.
           </span>
@@ -392,7 +392,7 @@ export const ApplicationForm: React.FC<FormProps> = ({
           <span className="text-[13px] text-gray-600 leading-normal">
             By checking this box, I consent to receive marketing and promotional
             messages including special offers, discounts, new product updates
-            among others, from <strong>Vibe Connect Virtual Services</strong> on
+            among others, from <strong>Vibe Connect Virtual Services LLC</strong> on
             the phone number provided. Frequency may vary. Message & data rates
             may apply. Text HELP for assistance, reply STOP to opt out.
           </span>
