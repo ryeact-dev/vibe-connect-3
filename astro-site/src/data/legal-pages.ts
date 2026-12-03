@@ -1,4 +1,16 @@
-import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, SITE_LEGAL_NAME } from "../config/site";
+import {
+  CERTIFICATION_STATEMENT,
+  CONTACT_EMAIL,
+  CONTACT_PHONE_DISPLAY,
+  CONTRACTOR_STATEMENT,
+  FEES,
+  PAID_INTERVALS,
+  PAY_STATEMENT,
+  PAYOUT_STATEMENT,
+  RATES_UNLOCK,
+  SITE_LEGAL_NAME,
+  UPFRONT_COST,
+} from "../config/site";
 
 /**
  * Privacy Policy and Terms of Service, including the text-message (SMS) program
@@ -26,7 +38,7 @@ export interface LegalPageData {
   sections: LegalSection[];
 }
 
-const UPDATED = "November 23, 2026";
+const UPDATED = "December 3, 2026";
 const BRAND = `${SITE_LEGAL_NAME} (Vibe Connect Virtual LLC)`;
 const p = (text: string): LegalBlock => ({ type: "p", text });
 const ul = (...items: LegalItem[]): LegalBlock => ({ type: "ul", items });
@@ -64,8 +76,11 @@ export const LEGAL_PAGES: LegalPageData[] = [
       {
         h2: "Applying, costs and pay",
         blocks: [
-          p("Vibe Connect charges $0 upfront to apply or register. Before you enroll in a client certification class, Arise requires a standard third-party national background check ($30, paid directly to the background check provider). This is a one-time $30.00 fee paid directly to Arise's screening vendor, valid for 36 months, prior to client enrollment. Arise runs its own registration, assessment and background check under its own terms and decides their outcome."),
-          p("Pay figures on this site describe active independent contractors supporting clients through Vibe Connect. Performance incentives, where available, are not guaranteed and eligibility requirements apply. Exact client-specific rates, bonus structures and class schedules appear in the Arise portal after registration and signing the standard Agent NDA."),
+          p(`${UPFRONT_COST} ${CONTRACTOR_STATEMENT} Arise runs its own registration, assessment and background check under its own terms and decides their outcome. ${CERTIFICATION_STATEMENT}`),
+          h3("Fees"),
+          ul(FEES.background, FEES.admin, FEES.platform, FEES.earlyWithdrawal),
+          h3("Pay"),
+          p(`${PAY_STATEMENT} ${PAID_INTERVALS} ${PAYOUT_STATEMENT} ${RATES_UNLOCK}`),
         ],
       },
       {

@@ -2,7 +2,8 @@ import type { APIRoute } from "astro";
 import { HUB_PAGE, ROLE_PAGES } from "../data/seo-pages";
 import { LEGAL_PAGES } from "../data/legal-pages";
 import {
-  CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, ELIGIBLE_STATES, LAST_UPDATED_DISPLAY, PAY_RATE, PAY_SOURCE, SITE_DOMAIN, SITE_LEGAL_NAME,
+  CERTIFICATION_STATEMENT, CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTRACTOR_STATEMENT, ELIGIBLE_STATES, FEES, LAST_UPDATED_DISPLAY,
+  PAID_INTERVALS, PAY_SOURCE, PAY_STATEMENT, PAYOUT_STATEMENT, RATES_UNLOCK, SITE_DOMAIN, SITE_LEGAL_NAME, UPFRONT_COST,
 } from "../config/site";
 
 /**
@@ -22,11 +23,16 @@ export const GET: APIRoute = () => {
     "",
     "Key facts:",
     "",
-    `- Pay: active independent contractors can earn up to ${PAY_RATE}, paid in 30-minute serviced intervals, with performance incentives available (not guaranteed). Payments are issued semi-monthly by direct deposit, on the 15th and the 30th. ${PAY_SOURCE}`,
+    `- Pay: ${PAY_STATEMENT} ${PAID_INTERVALS} ${PAYOUT_STATEMENT} ${RATES_UNLOCK} ${PAY_SOURCE}`,
+    `- Certification: ${CERTIFICATION_STATEMENT}`,
+    `- Contract type: ${CONTRACTOR_STATEMENT}`,
     `- Eligible states (${ELIGIBLE_STATES.length}): ${ELIGIBLE_STATES.join(", ")}.`,
     "- Process: apply, onboarding with Vibe Connect, pass the Arise assessment, Arise registration and background check (unpaid), certification days (paid), then find jobs on Arise.",
-    "- Cost: $0 upfront to apply or register with Vibe Connect. Before enrolling in a client certification class, Arise requires a standard third-party national background check ($30, paid directly to the background check provider). It is a one-time $30.00 fee paid directly to Arise's screening vendor, valid for 36 months, prior to client enrollment.",
-    "- Equipment: Windows 10 or 11 desktop or laptop (Chromebooks and Macs are not compatible), hardwired Ethernet connection (no Wi-Fi), USB corded headset with microphone, and a working webcam.",
+    `- Cost: ${UPFRONT_COST} ${FEES.background}`,
+    `- ${FEES.admin}`,
+    `- ${FEES.platform}`,
+    `- ${FEES.earlyWithdrawal}`,
+    "- Equipment: Windows 10 or 11 desktop or laptop (Macs and Chromebooks are not compatible with client systems), hardwired Ethernet connection to your router (no Wi-Fi), USB corded headset with microphone, and a working webcam (required for the initial 10-minute platform assessment).",
     `- Contact: ${CONTACT_PHONE_DISPLAY}; ${CONTACT_EMAIL}`,
     "",
     "## Main pages",

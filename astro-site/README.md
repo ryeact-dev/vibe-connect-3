@@ -16,7 +16,7 @@ npm run check      # type check
 
 ## Deploying to a new domain
 
-1. The site URL defaults to `https://vibe-connect-3.pages.dev`. Build with the new
+1. The site URL defaults to `https://vibeconnectvs.com`. Build with the new
    origin so canonicals, JSON-LD, the sitemap, `robots.txt` and `llms.txt` use it:
 
    ```bash
