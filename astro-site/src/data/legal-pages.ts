@@ -8,7 +8,7 @@ import {
   PAY_STATEMENT,
   PAYOUT_STATEMENT,
   RATES_UNLOCK,
-  SITE_LEGAL_NAME,
+  LEGAL_ENTITY,
   UPFRONT_COST,
 } from "../config/site";
 
@@ -39,7 +39,7 @@ export interface LegalPageData {
 }
 
 const UPDATED = "December 3, 2026";
-const BRAND = `${SITE_LEGAL_NAME} (Vibe Connect Virtual LLC)`;
+const BRAND = LEGAL_ENTITY;
 const p = (text: string): LegalBlock => ({ type: "p", text });
 const ul = (...items: LegalItem[]): LegalBlock => ({ type: "ul", items });
 const h3 = (text: string): LegalBlock => ({ type: "h3", text });
@@ -87,7 +87,7 @@ export const LEGAL_PAGES: LegalPageData[] = [
         h2: "Text message terms (SMS)",
         id: "sms",
         blocks: [
-          p(`These terms apply if you agree to receive text messages from ${SITE_LEGAL_NAME}.`),
+          p(`These terms apply if you agree to receive text messages from ${LEGAL_ENTITY}.`),
           ul(
             { lead: "Two separate, optional programs.", text: "Job hiring and newsletter texts are non-marketing messages, such as updates about your application and next steps, and our newsletter. Marketing and promotional texts cover special offers, discounts and new product updates, among others. Each program needs its own consent, given by checking its own box on our application form. The boxes are never pre-checked." },
             { lead: "How you opt in.", text: "You opt in by checking the box for each program on our application form and submitting the form with your mobile number." },
@@ -118,7 +118,7 @@ export const LEGAL_PAGES: LegalPageData[] = [
       },
       {
         h2: "Our content",
-        blocks: [p("The text, logo and design of this website belong to Vibe Connect Virtual LLC. You may view and print pages for your own use. Please do not copy or reuse our content for commercial purposes without our permission.")],
+        blocks: [p("The text, logo and design of this website belong to Vibe Connect Virtual Services LLC. You may view and print pages for your own use. Please do not copy or reuse our content for commercial purposes without our permission.")],
       },
       {
         h2: "Accuracy and availability",
@@ -203,7 +203,7 @@ export const LEGAL_PAGES: LegalPageData[] = [
         h2: "Text messages (SMS)",
         id: "sms",
         blocks: [
-          p(`If you choose to receive text messages from ${SITE_LEGAL_NAME}, this section explains what we send, how your consent works and how we handle your mobile information.`),
+          p(`If you choose to receive text messages from ${LEGAL_ENTITY}, this section explains what we send, how your consent works and how we handle your mobile information.`),
           h3("Two separate, optional kinds of text"),
           ul(
             { lead: "Job hiring and newsletter texts (non-marketing):", text: "such as updates about your application and next steps, and our newsletter." },

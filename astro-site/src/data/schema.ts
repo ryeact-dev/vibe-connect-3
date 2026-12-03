@@ -6,6 +6,7 @@ import {
   ORG_LOGO_URL,
   SITE_DOMAIN,
   SITE_LEGAL_NAME,
+  LEGAL_ENTITY,
 } from "../config/site";
 
 /**
@@ -23,6 +24,7 @@ export const organizationNode = () => ({
   "@type": "Organization",
   "@id": ORG_ID,
   name: SITE_LEGAL_NAME,
+  legalName: LEGAL_ENTITY,
   url: `${SITE_DOMAIN}/`,
   description: ORG_DESCRIPTION,
   logo: { "@type": "ImageObject", url: ORG_LOGO_URL, contentUrl: ORG_LOGO_URL },
