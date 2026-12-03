@@ -1,6 +1,6 @@
 ---
 import Icon from "./Icon.astro";
-import { APPLY_URL, CONTACT_EMAIL, CONTACT_PHONE_TEL, HUB_URL } from "../config/site";
+import { APPLY_URL, CONTACT_EMAIL, CONTACT_PHONE_TEL, HUB_URL, LEGAL_ENTITY } from "../config/site";
 import { FINAL_CTA_BODY } from "../data/home-copy";
 import { ROLE_PAGES } from "../data/seo-pages";
 const { cta = true } = Astro.props;
@@ -53,7 +53,7 @@ const year = new Date().getFullYear();
       </nav>
 
       <div class="area-bottom flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-sky/60 sm:flex-row">
-        <p>&copy; {year} Vibe Connect Virtual LLC. All rights reserved. Equal Opportunity Remote Staffing Partner. Agents are independent contractors (1099), not employees.</p>
+        <p>&copy; {year} {LEGAL_ENTITY}. All rights reserved. Equal Opportunity Remote Staffing Partner. Agents are independent contractors (1099), not employees.</p>
         <div class="flex items-center gap-6">
           <a href="/privacy-policy" class="py-1 hover:text-white">Privacy Policy</a>
           <a href="/terms" class="py-1 hover:text-white">Terms of Service</a>

@@ -8,6 +8,8 @@ export const SITE_DOMAIN = (
 ).replace(/\/$/, "");
 export const SITE_NAME = "Vibe Connect Virtual";
 export const SITE_LEGAL_NAME = "Vibe Connect Virtual Services";
+/** Registered business name, used in the copyright line, Terms, Privacy and structured data. */
+export const LEGAL_ENTITY = "Vibe Connect Virtual Services LLC";
 
 /** Hosted GoHighLevel form. It is the href of every Apply Now link, so visitors without JavaScript can
  *  still apply; with JavaScript the link opens the on-site pop-up form instead. */
