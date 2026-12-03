@@ -1,4 +1,4 @@
-import { PAY_RATE, STATES_LIST_OXFORD } from "../config/site";
+import { PAY_STATEMENT, STATES_LIST_OXFORD } from "../config/site";
 
 /**
  * Homepage copy shared by the React components and the build-time
@@ -12,8 +12,8 @@ export const HOME_INTRO =
 
 export const VALUE_PROPS = [
   {
-    title: "Paid twice a month, on time",
-    body: `You're paid twice a month by direct deposit following Arise's semi-monthly invoice schedule. Active independent contractors can earn up to ${PAY_RATE}, with performance incentives available.`,
+    title: "Paid twice a month",
+    body: `You're paid semi-monthly by direct deposit, following Arise's semi-monthly invoice schedule. ${PAY_STATEMENT}`,
   },
   {
     title: "No Experience? No Problem",
@@ -36,4 +36,4 @@ export const ROLES_INTRO =
 
 export const HUB_LINK_TEXT = "Browse all remote work from home jobs in the US";
 
-export const FINAL_CTA_BODY = `Skip the traffic, avoid expensive office attire, and can earn up to ${PAY_RATE} from your home workstation, paid semi-monthly. Applications take less than 60 seconds.`;
+export const FINAL_CTA_BODY = `Skip the traffic and avoid expensive office attire. ${PAY_STATEMENT} Applications take less than 60 seconds.`;

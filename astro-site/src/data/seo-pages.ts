@@ -1,15 +1,24 @@
 import { breadcrumbNode, faqPageNode, graph, organizationNode, webPageNode, websiteNode } from "./schema";
 import {
   APPLY_URL,
+  CERTIFICATION_STATEMENT,
   CONTACT_EMAIL,
   CONTACT_PHONE_SCHEMA,
+  CONTRACTOR_STATEMENT,
+  FEES,
   HUB_URL,
   LAST_UPDATED_DISPLAY,
   LAST_UPDATED_ISO,
   ORG_LOGO_URL,
+  PAID_INTERVALS,
+  PAY_STATEMENT,
+  PAYOUT_STATEMENT,
+  RATES_UNLOCK,
   SITE_DOMAIN,
   SITE_LEGAL_NAME,
   STATES_LIST,
+  UPFRONT_COST,
+  PAY_SOURCE,
 } from "../config/site";
 
 /**
@@ -53,14 +62,23 @@ export interface SeoPageData {
   finalCta: { heading: string; text: string };
 }
 
-const SOURCE = "Source: Vibe Connect program announcements, November 2026.";
+const SOURCE = PAY_SOURCE;
 const src = (): Block => ({ type: "source", text: SOURCE });
 const EQUIP_BASE = [
-  "A Windows 10 or 11 desktop or laptop (no Mac or Chromebook)",
+  "A Windows 10 or 11 desktop or laptop (Macs and Chromebooks are not compatible with client systems)",
   "A hardwired Ethernet connection to your router (no Wi-Fi)",
 ];
 const HEADSET =
-  "A USB corded headset with a microphone, and a working webcam for the platform assessment";
+  "A USB corded headset with a microphone, and a working webcam (required for the initial 10-minute platform assessment)";
+
+/** "Costs and fees" section shared by the hub and the four role pages. */
+const feesSection = (): Section => ({
+  h2: "Costs and fees",
+  blocks: [
+    { type: "p", text: `${UPFRONT_COST} ${CONTRACTOR_STATEMENT} These costs apply later in the process:` },
+    { type: "ul", items: [FEES.background, FEES.admin, FEES.platform, FEES.earlyWithdrawal] },
+  ],
+});
 
 export const ARISE_DEFINITION =
   "Arise is the platform where independent contractors register and find online jobs.";
@@ -74,16 +92,16 @@ export const SEO_PAGES: SeoPageData[] = [
     crumb: "Remote Work From Home Jobs in the US",
     title: "Remote Work From Home Jobs in the US | Vibe Connect Virtual",
     description:
-      "Remote work from home in the US as an independent contractor on Arise, with flexible shifts and semi-monthly pay. Browse customer service, sales and bilingual roles. Apply today.",
+      "Remote work from home in the US as an independent contractor on Arise, with flexible shifts and semi-monthly pay. Customer service, sales and bilingual roles.",
     h1: "Remote Work From Home Jobs in the US",
     quickAnswer:
-      "Remote work from home in the US means doing customer service or sales by phone from your own home. Vibe Connect Virtual Services helps you start as an independent contractor on Arise in 18 eligible states. Active contractors can earn up to $18 or more, paid in 30-minute serviced intervals.",
+      `Remote work from home in the US means doing customer service or sales by phone from your own home. Vibe Connect Virtual Services helps you start as an independent contractor on Arise in 18 eligible states. ${PAY_STATEMENT}`,
     banner: {
       file: "remote-work-from-home-jobs-us-banner.webp",
       alt: "Woman wearing a headset smiling as she works on a laptop from a living room sofa",
     },
     intro: [
-      "Remote work from home in the US is easier to find when you know what to look for and what to expect. Vibe Connect Virtual helps people get started as independent contractors on Arise, the platform where you register and find online work-from-home jobs in customer service, sales and bilingual roles. You work from your own space, on shifts that fit your life, and you are paid twice a month. There is no commute and no cubicle. For most roles you do not need call center experience, and certification training on Arise is paid once your certification days begin.",
+      "Remote work from home in the US is easier to find when you know what to look for and what to expect. Vibe Connect Virtual helps people get started as independent contractors on Arise, the platform where you register and find online work-from-home jobs in customer service, sales and bilingual roles. You work from your own space, on shifts that fit your life, and you are paid twice a month. There is no commute and no cubicle. For most roles you do not need call center experience, and U.S. client certification courses generate Certification Service Revenue from Day 1 of class.",
     ],
     sections: [
       {
@@ -105,7 +123,7 @@ export const SEO_PAGES: SeoPageData[] = [
           {
             type: "ul",
             items: [
-              "[Remote customer service jobs](/remote-customer-service-jobs): inbound support for client brands, with paid Arise training for beginners.",
+              "[Remote customer service jobs](/remote-customer-service-jobs): inbound support for client brands, with paid certification from Day 1 of class for beginners.",
               "[Part-time work from home customer service jobs](/part-time-work-from-home-customer-service-jobs): shorter, flexible shifts that fit around other commitments.",
               "[Remote call center jobs](/remote-call-center-jobs): phone-based support and onboarding help for new customers.",
               "[Bilingual work from home jobs](/bilingual-work-from-home-jobs): English and Spanish support for customers who prefer to speak Spanish.",
@@ -143,15 +161,20 @@ export const SEO_PAGES: SeoPageData[] = [
         blocks: [
           {
             type: "p",
-            text: "We pay semi-monthly, on the 15th and the 30th, so you have two predictable paydays each month. Pay depends on the job and the company, and sales and retention positions include commission.",
+            text: `${PAY_STATEMENT} ${PAID_INTERVALS} Sales and retention positions include commission.`,
           },
           {
             type: "p",
-            text: "Active independent contractors can earn up to $18 or more, paid in 30-minute serviced intervals, with performance incentives available to earn even more. Incentives vary by client and availability, are not guaranteed, and eligibility requirements apply. Payments are issued semi-monthly by direct deposit, on the 15th and the 30th. Because Arise protects client confidentiality, exact client-specific rate breakdowns, bonus structures and class schedules unlock inside the Arise portal after you complete registration and sign the standard Agent NDA.",
+            text: `${PAYOUT_STATEMENT} ${RATES_UNLOCK}`,
+          },
+          {
+            type: "p",
+            text: CERTIFICATION_STATEMENT,
           },
           src(),
         ],
       },
+      feesSection(),
       {
         h2: "Where in the US can you work?",
         blocks: [
@@ -184,7 +207,7 @@ export const SEO_PAGES: SeoPageData[] = [
     faq: [
       {
         q: "Do I need experience to work from home?",
-        a: "No. Most roles are open to beginners, and certification training on Arise is paid.",
+        a: "No. Most roles are open to beginners, and certification on Arise is paid from Day 1 of class.",
       },
       {
         q: "Can I work part time?",
@@ -195,13 +218,17 @@ export const SEO_PAGES: SeoPageData[] = [
         a: "Contract work. Agents are independent contractors, not employees. You apply to the companies that are hiring, and your hours depend on the job.",
       },
       {
+        q: "Does it cost anything to apply?",
+        a: `${UPFRONT_COST} A one-time $30.00 third-party background check fee is paid directly to Arise's screening vendor before client enrollment (valid for 36 months). Other fees apply only once you are earning revenue or in the case of early withdrawal, as listed under Costs and fees above.`,
+      },
+      {
         q: "What if my state is not on the list?",
         a: `Contact us at ${CONTACT_EMAIL} or call or text +1 (903) 847-7904, and we will tell you when it opens.`,
       },
     ],
     finalCta: {
       heading: "Ready to trade the commute for a headset?",
-      text: `If you want remote work from home in the US with paid Arise training and pay twice a month, Apply Now and start in about 60 seconds.`,
+      text: `If you want remote work from home in the US with paid certification from Day 1 and pay twice a month, Apply Now and start in about 60 seconds.`,
     },
   },
 
@@ -213,16 +240,16 @@ export const SEO_PAGES: SeoPageData[] = [
     crumb: "Remote Customer Service Jobs",
     title: "Remote Customer Service Jobs, No Experience | Vibe Connect Virtual",
     description:
-      "Remote customer service jobs with no experience needed. Paid Arise training, flexible shifts and pay twice a month. Apply in 60 seconds.",
+      "Remote customer service jobs with no experience needed. Paid certification from Day 1, flexible shifts and pay twice a month. Apply in 60 seconds.",
     h1: "Remote Customer Service Jobs (No Experience Needed)",
     quickAnswer:
-      "Remote customer service jobs let you help customers by phone from home, and most do not require experience. You work as an independent contractor through Vibe Connect and Arise. Active contractors can earn up to $18 or more, paid in 30-minute serviced intervals.",
+      `Remote customer service jobs let you help customers by phone from home, and most do not require experience. You work as an independent contractor through Vibe Connect and Arise. ${PAY_STATEMENT}`,
     banner: {
       file: "remote-customer-service-jobs-banner.webp",
       alt: "Smiling customer service agent in a headset talking to a computer screen at a desk",
     },
     intro: [
-      "Starting a remote customer service job with no experience is realistic when the company trains you. Vibe Connect Virtual helps you get started as an independent contractor on Arise, where Customer Support Agents help the customers of client companies, mostly by phone, from home. You complete onboarding with us and certification training on Arise, which is paid, then begin taking real customer conversations.",
+      "Starting a remote customer service job with no experience is realistic when the company trains you. Vibe Connect Virtual helps you get started as an independent contractor on Arise, where Customer Support Agents help the customers of client companies, mostly by phone, from home. You complete onboarding with us and a certification course on Arise, which generates Certification Service Revenue from Day 1 of class, then begin taking real customer conversations.",
     ],
     sections: [
       {
@@ -271,21 +298,26 @@ export const SEO_PAGES: SeoPageData[] = [
         blocks: [
           {
             type: "p",
-            text: "We pay semi-monthly, on the 15th and the 30th. Your certification training on Arise is paid, and shifts are flexible, so you can often choose hours that suit your week. Your hours depend on the job and the company you apply to.",
+            text: `${PAYOUT_STATEMENT} Shifts are flexible, so you can often choose hours that suit your week. Your hours depend on the job and the company you apply to.`,
           },
           {
             type: "p",
-            text: "Active independent contractors can earn up to $18 or more, paid in 30-minute serviced intervals. Performance incentives are available, but they are not guaranteed, and eligibility requirements apply. Exact client-specific rates unlock inside the Arise portal after you complete registration and sign the standard Agent NDA.",
+            text: `${PAY_STATEMENT} ${PAID_INTERVALS} ${RATES_UNLOCK}`,
+          },
+          {
+            type: "p",
+            text: CERTIFICATION_STATEMENT,
           },
           src(),
         ],
       },
+      feesSection(),
       {
         h2: "Your first weeks",
         blocks: [
           {
             type: "p",
-            text: "The path is straightforward. You apply, complete onboarding with us, pass the Arise assessment, and start your paid certification days on Arise. Early on, you work through the client's processes with the help of guides and training material, so you are never expected to memorize everything on day one. Our team is built around the agent, which means questions get answered rather than ignored.",
+            text: "The path is straightforward. You apply, complete onboarding with us, pass the Arise assessment, and start your certification course on Arise. Early on, you work through the client's processes with the help of guides and training material, so you are never expected to memorize everything on day one. Our team is built around the agent, which means questions get answered rather than ignored.",
           },
         ],
       },
@@ -307,7 +339,7 @@ export const SEO_PAGES: SeoPageData[] = [
     faq: [
       {
         q: "Can I really start with no experience?",
-        a: "Yes. Beginners are welcome, and certification training on Arise is paid.",
+        a: "Yes. Beginners are welcome, and certification on Arise is paid from Day 1 of class.",
       },
       {
         q: "Will I talk on the phone all day?",
@@ -333,16 +365,16 @@ export const SEO_PAGES: SeoPageData[] = [
     title:
       "Part-Time Work From Home Customer Service Jobs | Vibe Connect Virtual",
     description:
-      "Part-time work from home customer service jobs with flexible shifts, paid Arise training and semi-monthly pay. No experience needed. Apply today.",
+      "Part-time work from home customer service jobs with flexible shifts, paid certification from Day 1 and semi-monthly pay. No experience needed. Apply today.",
     h1: "Part-Time Work From Home Customer Service Jobs",
     quickAnswer:
-      "Part-time work from home customer service jobs are possible because shifts are flexible, but weekly hours depend on the job and the company you apply to. You work as an independent contractor through Arise, and active contractors can earn up to $18 or more.",
+      `Part-time work from home customer service jobs are possible because shifts are flexible, but weekly hours depend on the job and the company you apply to. You work as an independent contractor through Arise. ${PAY_STATEMENT}`,
     banner: {
       file: "part-time-work-from-home-customer-service-banner.webp",
       alt: "Parent holding a baby while working on a laptop with a headset",
     },
     intro: [
-      "Not everyone wants a full-time schedule, and not everyone can have one. If you need income that fits around school, family, a second job or your own routine, part-time work from home customer service can be a practical answer. Vibe Connect Virtual helps you get started as an independent contractor on Arise, where shifts are flexible and pay arrives twice a month, so you can earn without giving up your whole week.",
+      "Not everyone wants a full-time schedule, and not everyone can have one. If you need income that fits around school, family, a second job or your own routine, part-time work from home customer service can be a practical answer. Vibe Connect Virtual helps you get started as an independent contractor on Arise, where shifts are flexible and payouts arrive semi-monthly, so you can earn without giving up your whole week.",
     ],
     sections: [
       {
@@ -399,19 +431,20 @@ export const SEO_PAGES: SeoPageData[] = [
         ],
       },
       {
-        h2: "Paid Arise training and semi-monthly pay",
+        h2: "Paid certification and semi-monthly pay",
         blocks: [
           {
             type: "p",
-            text: "Certification training on Arise is paid once your certification days begin, though the registration and background check on Arise come first and are unpaid. After that, pay arrives semi-monthly, on the 15th and the 30th. Part-time hours mean a smaller paycheck than full-time hours, but you can see your schedule and plan your money around two clear paydays each month.",
+            text: `${CERTIFICATION_STATEMENT} ${PAYOUT_STATEMENT} Part-time hours mean a smaller payout than full-time hours, so your earnings depend on how many hours you work.`,
           },
           {
             type: "p",
-            text: "The rate does not change with part-time or full-time hours. Active independent contractors can earn up to $18 or more, paid in 30-minute serviced intervals, so your earnings depend on how many hours you work.",
+            text: `${PAY_STATEMENT} ${PAID_INTERVALS} ${RATES_UNLOCK}`,
           },
           src(),
         ],
       },
+      feesSection(),
       {
         h2: "Can part-time turn into more hours?",
         blocks: [
@@ -431,7 +464,7 @@ export const SEO_PAGES: SeoPageData[] = [
     faq: [
       {
         q: "Do I need experience for a part-time role?",
-        a: "No. Beginners are welcome, and certification training on Arise is paid.",
+        a: "No. Beginners are welcome, and certification on Arise is paid from Day 1 of class.",
       },
       {
         q: "Can I work around another job?",
@@ -456,16 +489,16 @@ export const SEO_PAGES: SeoPageData[] = [
     crumb: "Remote Call Center Jobs",
     title: "Remote Call Center Jobs, No Experience | Vibe Connect Virtual",
     description:
-      "Remote call center jobs you can do from home. Paid Arise training, flexible shifts and semi-monthly pay. No call center experience needed. Apply today.",
+      "Remote call center jobs you can do from home. Paid certification from Day 1, flexible shifts and semi-monthly pay. No call center experience needed.",
     h1: "Remote Call Center Jobs (No Experience Needed)",
     quickAnswer:
-      "Remote call center jobs let you take customer calls from home with a headset and a quiet room. Most roles need no call center experience. You work as an independent contractor through Arise, and active contractors can earn up to $18 or more.",
+      `Remote call center jobs let you take customer calls from home with a headset and a quiet room. Most roles need no call center experience. You work as an independent contractor through Arise. ${PAY_STATEMENT}`,
     banner: {
       file: "remote-call-center-jobs-banner.webp",
       alt: "Smiling call center agent in a headset touching the microphone while working at a computer",
     },
     intro: [
-      "A remote call center job lets you do phone-based customer support without sitting in an office. Vibe Connect Virtual helps you get started as an independent contractor on Arise, where you can find inbound support and onboarding roles for client companies. You take calls from your home, you learn the work in paid Arise training, and you are paid on the 15th and the 30th of each month. No call center experience is required to apply.",
+      "A remote call center job lets you do phone-based customer support without sitting in an office. Vibe Connect Virtual helps you get started as an independent contractor on Arise, where you can find inbound support and onboarding roles for client companies. You take calls from your home, you learn the work in a certification course that generates Certification Service Revenue from Day 1 of class, and you are paid semi-monthly by direct deposit. No call center experience is required to apply.",
     ],
     sections: [
       {
@@ -516,7 +549,7 @@ export const SEO_PAGES: SeoPageData[] = [
             items: [
               EQUIP_BASE[0],
               "A hardwired Ethernet connection to your router (no Wi-Fi), since voice calls need a steady signal",
-              "A USB corded headset with a clear microphone, and a working webcam for the platform assessment",
+              HEADSET,
               "A quiet room, away from background noise",
             ],
           },
@@ -527,15 +560,16 @@ export const SEO_PAGES: SeoPageData[] = [
         blocks: [
           {
             type: "p",
-            text: "Certification training on Arise is paid, so you learn the client's systems before you take live calls. After that, pay arrives semi-monthly, on the 15th and the 30th. Shifts are flexible, and you can see your schedule ahead of time. Weekly hours depend on the job and the company you apply to.",
+            text: `${CERTIFICATION_STATEMENT} You learn the client's systems in certification before you take live calls. ${PAYOUT_STATEMENT} Shifts are flexible, and weekly hours depend on the job and the company you apply to.`,
           },
           {
             type: "p",
-            text: "Active independent contractors can earn up to $18 or more, paid in 30-minute serviced intervals. Performance incentives are available, but they are not guaranteed, and eligibility requirements apply.",
+            text: `${PAY_STATEMENT} ${PAID_INTERVALS} ${RATES_UNLOCK}`,
           },
           src(),
         ],
       },
+      feesSection(),
     ],
     midCta: {
       afterSection: "What a typical call looks like",
@@ -546,7 +580,7 @@ export const SEO_PAGES: SeoPageData[] = [
     faq: [
       {
         q: "Do I need call center experience?",
-        a: "No. Beginners are welcome, and certification training on Arise is paid.",
+        a: "No. Beginners are welcome, and certification on Arise is paid from Day 1 of class.",
       },
       {
         q: "Can I work from any room?",
@@ -576,16 +610,16 @@ export const SEO_PAGES: SeoPageData[] = [
     title:
       "Bilingual Work From Home Jobs (English/Spanish) | Vibe Connect Virtual",
     description:
-      "Bilingual work from home jobs for English and Spanish speakers. Paid Arise training, flexible shifts and pay twice a month. Apply in 60 seconds.",
+      "Bilingual work from home jobs for English and Spanish speakers. Paid certification from Day 1, flexible shifts and pay twice a month. Apply in 60 seconds.",
     h1: "Bilingual Work From Home Jobs for English and Spanish Speakers",
     quickAnswer:
-      "Bilingual work from home jobs are customer service roles for English and Spanish speakers, and you do not need to be a native speaker. Active contractors can earn up to $18 or more, paid in 30-minute serviced intervals. Some programs are omnichannel.",
+      `Bilingual work from home jobs are customer service roles for English and Spanish speakers, and you do not need to be a native speaker. ${PAY_STATEMENT} Some programs are omnichannel.`,
     banner: {
       file: "bilingual-work-from-home-jobs-banner.webp",
       alt: "Smiling woman in headphones working on a laptop at a desk",
     },
     intro: [
-      "If you speak both English and Spanish, your language skills are a real advantage. Many companies want to serve customers in the language those customers are most comfortable with, and they need people who can do it well. Vibe Connect Virtual helps you get started as an independent contractor on Arise, where bilingual support agents find remote roles with client companies and are paid twice a month.",
+      "If you speak both English and Spanish, your language skills are a real advantage. Many companies want to serve customers in the language those customers are most comfortable with, and they need people who can do it well. Vibe Connect Virtual helps you get started as an independent contractor on Arise, where bilingual support agents find remote roles with client companies and are paid semi-monthly.",
     ],
     sections: [
       {
@@ -633,7 +667,7 @@ export const SEO_PAGES: SeoPageData[] = [
         blocks: [
           {
             type: "p",
-            text: "You do not need previous call center or customer service experience. Training on Arise covers the client's products, tools and processes, and it is paid once your certification days begin, so you can focus on using your language skills. People who have helped family, neighbors or customers in both languages already know how much that skill matters.",
+            text: "You do not need previous call center or customer service experience. Training on Arise covers the client's products, tools and processes, and U.S. client certification courses generate Certification Service Revenue from Day 1 of class, so you can focus on using your language skills. People who have helped family, neighbors or customers in both languages already know how much that skill matters.",
           },
         ],
       },
@@ -651,11 +685,20 @@ export const SEO_PAGES: SeoPageData[] = [
         blocks: [
           {
             type: "p",
-            text: "We pay semi-monthly, on the 15th and the 30th. Certification training on Arise is paid, and shifts are flexible. Active independent contractors can earn up to $18 or more, paid in 30-minute serviced intervals. Performance incentives are available, but they are not guaranteed, and eligibility requirements apply.",
+            text: `${PAYOUT_STATEMENT} Shifts are flexible.`,
+          },
+          {
+            type: "p",
+            text: `${PAY_STATEMENT} ${PAID_INTERVALS} ${RATES_UNLOCK}`,
+          },
+          {
+            type: "p",
+            text: CERTIFICATION_STATEMENT,
           },
           src(),
         ],
       },
+      feesSection(),
     ],
     midCta: {
       afterSection: "How fluent do you need to be?",
