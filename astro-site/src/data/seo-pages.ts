@@ -90,7 +90,7 @@ export const SEO_PAGES: SeoPageData[] = [
     path: "/remote-work-from-home-jobs-us",
     isHub: true,
     crumb: "Remote Work From Home Jobs in the US",
-    title: "Remote Work From Home Jobs in the US | Vibe Connect Virtual",
+    title: "Remote Work From Home Jobs in the US | Vibe Connect",
     description:
       "Remote work from home in the US as an independent contractor on Arise, with flexible shifts and semi-monthly pay. Customer service, sales and bilingual roles.",
     h1: "Remote Work From Home Jobs in the US",
@@ -238,7 +238,7 @@ export const SEO_PAGES: SeoPageData[] = [
     path: "/remote-customer-service-jobs",
     isHub: false,
     crumb: "Remote Customer Service Jobs",
-    title: "Remote Customer Service Jobs, No Experience | Vibe Connect Virtual",
+    title: "Remote Customer Service Jobs, No Experience | Vibe Connect",
     description:
       "Remote customer service jobs with no experience needed. Paid certification from Day 1, flexible shifts and pay twice a month. Apply in 60 seconds.",
     h1: "Remote Customer Service Jobs (No Experience Needed)",
@@ -362,8 +362,7 @@ export const SEO_PAGES: SeoPageData[] = [
     path: "/part-time-work-from-home-customer-service-jobs",
     isHub: false,
     crumb: "Part-Time Work From Home Customer Service Jobs",
-    title:
-      "Part-Time Work From Home Customer Service Jobs | Vibe Connect Virtual",
+    title: "Part-Time Work From Home Customer Service Jobs",
     description:
       "Part-time work from home customer service jobs with flexible shifts, paid certification from Day 1 and semi-monthly pay. No experience needed. Apply today.",
     h1: "Part-Time Work From Home Customer Service Jobs",
@@ -487,7 +486,7 @@ export const SEO_PAGES: SeoPageData[] = [
     path: "/remote-call-center-jobs",
     isHub: false,
     crumb: "Remote Call Center Jobs",
-    title: "Remote Call Center Jobs, No Experience | Vibe Connect Virtual",
+    title: "Remote Call Center Jobs, No Experience | Vibe Connect",
     description:
       "Remote call center jobs you can do from home. Paid certification from Day 1, flexible shifts and semi-monthly pay. No call center experience needed.",
     h1: "Remote Call Center Jobs (No Experience Needed)",
@@ -607,8 +606,7 @@ export const SEO_PAGES: SeoPageData[] = [
     path: "/bilingual-work-from-home-jobs",
     isHub: false,
     crumb: "Bilingual Work From Home Jobs",
-    title:
-      "Bilingual Work From Home Jobs (English/Spanish) | Vibe Connect Virtual",
+    title: "Bilingual Work From Home Jobs | Vibe Connect",
     description:
       "Bilingual work from home jobs for English and Spanish speakers. Paid certification from Day 1, flexible shifts and pay twice a month. Apply in 60 seconds.",
     h1: "Bilingual Work From Home Jobs for English and Spanish Speakers",
